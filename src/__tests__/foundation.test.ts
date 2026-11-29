@@ -33,6 +33,23 @@ test('root route renders the AgentClinic identity and purpose', async () => {
     assert.match(response.headers.get('content-type') ?? '', /html/);
     assert.match(body, /AgentClinic/);
     assert.match(body, /AI agents/);
+    assert.match(body, /<link rel="stylesheet" href="\/styles\.css">/);
+    assert.match(body, /<header class="site-header">/);
+    assert.match(body, /<main class="site-main">/);
+    assert.match(body, /<footer class="site-footer">/);
+  });
+});
+
+test('stylesheet is served as a separate CSS asset', async () => {
+  await withServer(async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/styles.css`);
+    const body = await response.text();
+
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type') ?? '', /text\/css/);
+    assert.match(body, /\.site-header/);
+    assert.match(body, /\.site-main/);
+    assert.match(body, /\.site-footer/);
   });
 });
 

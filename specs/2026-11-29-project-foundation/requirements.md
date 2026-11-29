@@ -6,6 +6,7 @@ This feature establishes the initial runnable server foundation for AgentClinic.
 
 - Add the server entry point and Express configuration.
 - Add a minimal AgentClinic home page.
+- Build the home page from header, main, and footer server-rendered components, each in its own source file.
 - Add health and application startup checks.
 - Confirm the TypeScript build runs from the repository.
 
@@ -16,6 +17,7 @@ This feature establishes the initial runnable server foundation for AgentClinic.
 - Use strict TypeScript configuration and the existing TypeScript build command.
 - Prefer progressive server-rendered application structure rather than a browser-only app.
 - Render the minimal home page as server-rendered HTML.
+- Keep the header, main, and footer components in separate files under `src/components/`.
 
 ## Context
 

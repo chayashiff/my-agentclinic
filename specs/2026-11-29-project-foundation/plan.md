@@ -8,7 +8,8 @@
 2. **Minimal home page**
    - Add a root route that returns server-rendered HTML.
    - Present basic AgentClinic product identity and purpose.
-   - Add minimal responsive CSS that works in modern browsers.
+   - Render the page through a layout component composed of header, main, and footer subcomponents, each implemented in its own file under `src/components/`.
+   - Serve responsive CSS as a separate stylesheet from Express and link it from the layout.
    - Keep the page free of placeholder dashboards or later-phase navigation.
 
 3. **Health and startup checks**
@@ -19,9 +20,10 @@
 4. **TypeScript build integration**
    - Verify strict TypeScript compilation with the existing build script.
    - Correct any entry-point or module configuration needed to produce the server output.
+   - Resolve the public stylesheet relative to the server entry point so it is served after compilation.
    - Document the local start command if the package scripts change.
 
 5. **Focused verification**
    - Add small focused tests for the root route, health route, and startup behavior.
    - Run the build and tests.
-   - Confirm the server can be started and the home page and health endpoint respond locally.
+   - Confirm the server can be started and the home page, stylesheet, and health endpoint respond locally.

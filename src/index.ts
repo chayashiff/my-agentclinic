@@ -1,5 +1,10 @@
 import express, { Express } from 'express';
+import path from 'node:path';
 import type { Server } from 'node:http';
+
+import { renderFooter } from './components/footer';
+import { renderHeader } from './components/header';
+import { renderMain } from './components/main';
 
 export interface AppConfig {
   host: string;
@@ -25,62 +30,34 @@ export function validateConfig(
   };
 }
 
-export function createApp(): Express {
-  const app = express();
-
-  app.disable('x-powered-by');
-
-  app.get('/', (_request, response) => {
-    response.status(200).type('html').send(`<!doctype html>
+function renderLayout(content: string): string {
+  return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f8fc">
     <title>AgentClinic</title>
-    <style>
-      :root {
-        color-scheme: light;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #183153;
-        background: #f4f8fc;
-      }
-      * { box-sizing: border-box; }
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 1.5rem;
-      }
-      main {
-        width: min(42rem, 100%);
-        padding: clamp(2rem, 7vw, 4rem);
-        border: 1px solid #dce7f2;
-        border-radius: 1rem;
-        background: #ffffff;
-        box-shadow: 0 1rem 3rem rgba(24, 49, 83, 0.08);
-      }
-      h1 {
-        margin: 0 0 0.75rem;
-        font-size: clamp(2.25rem, 10vw, 4.25rem);
-        line-height: 1;
-      }
-      p {
-        max-width: 34rem;
-        margin: 0;
-        color: #506781;
-        font-size: clamp(1.05rem, 3vw, 1.25rem);
-        line-height: 1.65;
-      }
-    </style>
+    <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <main>
-      <h1>AgentClinic</h1>
-      <p>A dependable place where AI agents can get relief from their humans.</p>
-    </main>
+    <div class="page-shell">
+      ${renderHeader()}
+      ${content}
+      ${renderFooter()}
+    </div>
   </body>
-</html>`);
+</html>`;
+}
+
+export function createApp(): Express {
+  const app = express();
+
+  app.disable('x-powered-by');
+  app.use(express.static(path.join(__dirname, '..', 'public')));
+
+  app.get('/', (_request, response) => {
+    response.status(200).type('html').send(renderLayout(renderMain()));
   });
 
   app.get('/health', (_request, response) => {

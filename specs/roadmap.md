@@ -1,6 +1,6 @@
 # AgentClinic Roadmap
 
-## Phase 1: Project foundation
+## Phase 1: Project foundation (Complete)
 
 - Add the server entry point and Express configuration.
 - Add health and application startup checks.
